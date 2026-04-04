@@ -17,8 +17,8 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl apply -f deployment.yaml --validate=false'
-                sh 'kubectl apply -f service.yaml --validate=false'
+                sh 'minikube kubectl apply -f deployment.yaml'
+                sh 'minikube kubectl apply -f service.yaml'
             }
         }
     }
